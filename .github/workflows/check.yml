@@ -1,0 +1,19 @@
+name: Test routes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - name: Validate provider input and exercise real HTTP routes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y nginx cloud-init
+          python3 blueprint.py examples/services.json --out user-data
+          sudo cloud-init schema -c user-data
+          python3 examples/check_routes.py
+
