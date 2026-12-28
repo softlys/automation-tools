@@ -1,6 +1,6 @@
 # SQLite Restore Drill
 
-[![Restore](https://github.com/softlys/sqlite-restore-drill/actions/workflows/check.yml/badge.svg)](https://github.com/softlys/sqlite-restore-drill/actions/workflows/check.yml)
+[![Collection checks](https://github.com/softlys/automation-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/softlys/automation-tools/actions/workflows/ci.yml)
 
 A Python CLI for small services that keep state in SQLite. Capture committed data from a running database, then check whether the saved file can be opened in an isolated directory without access to the original database or its write-ahead log.
 

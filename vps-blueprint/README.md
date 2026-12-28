@@ -1,6 +1,6 @@
 # VPS Blueprint
 
-[![Test routes](https://github.com/softlys/vps-blueprint/actions/workflows/check.yml/badge.svg)](https://github.com/softlys/vps-blueprint/actions/workflows/check.yml)
+[![Collection checks](https://github.com/softlys/automation-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/softlys/automation-tools/actions/workflows/ci.yml)
 
 Describe localhost applications once and generate first-boot Nginx routing for a new Ubuntu 24.04 VPS. Check the planned routes before sending the file to a provider. Compare an earlier export against the same input in CI.
 
