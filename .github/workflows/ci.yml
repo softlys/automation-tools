@@ -1,0 +1,30 @@
+name: Project checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ["vps-blueprint", "sqlite-restore-drill", "telegram-update-audit", "har-waterfall", "release-preflight"]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - if: matrix.project == 'sqlite-restore-drill'
+        run: |
+          python3 examples/demo.py
+          python3 drill.py snapshot demo.db backups --table jobs --table attempts
+          python3 drill.py verify backups
+      - if: matrix.project == 'vps-blueprint'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y nginx cloud-init
+          python3 blueprint.py examples/services.json --out user-data
+          sudo cloud-init schema -c user-data
+          python3 examples/check_routes.py

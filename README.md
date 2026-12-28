@@ -1,5 +1,7 @@
 # Automation Tools
 
+[![Project checks](https://github.com/softlys/automation-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/softlys/automation-tools/actions/workflows/ci.yml)
+
 Five Python utilities for deployment, recovery, webhook testing, browser performance and release checks.
 
 | Project | Purpose | History |
@@ -12,4 +14,4 @@ Five Python utilities for deployment, recovery, webhook testing, browser perform
 
 ## Running a project
 
-Open its folder and follow the local README. Run commands from that directory using a separate virtual environment for each project. Workflows inside project folders are retained for reference and do not run automatically.
+Open its folder and follow the local README. Run commands from that directory using a separate virtual environment for each project. The root workflow checks each project in an isolated job.
